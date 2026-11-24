@@ -1,0 +1,8 @@
+ts,device,co,humidity,light,lpg,motion,smoke,temp
+1594512094.735568,00:0f:00:70:91:0a,0.003,75,true,0.005,false,0.01,20
+1594512095,test_device,0.003,150,true,0.005,false,0.01,20
+1594512096,test_device,0.003,-10,true,0.005,false,0.01,20
+1594512097,test_device,0.003,75,invalid,0.005,false,0.01,20
+1594512098,test_device,0.003,75,true,0.005,false,0.01,NaN
+invalid,test_device,0.003,75,true,0.005,false,0.01,20
+1594512100,,0.003,75,true,0.005,false,0.01,20
