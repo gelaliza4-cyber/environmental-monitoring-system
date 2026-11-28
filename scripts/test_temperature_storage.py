@@ -78,8 +78,8 @@ with psycopg.connect(**DB_CONFIG) as conn:
         )
 
     # Test 1: Insert a new open event
-    insert_summary(conn, 0, 26)
-    insert_summary(conn, 5, 27)
+    insert_summary(conn, 0, 78.8)
+    insert_summary(conn, 5, 80.6)
 
     detected, changed = save_temperature_events(conn)
 
@@ -107,7 +107,7 @@ with psycopg.connect(**DB_CONFIG) as conn:
     print("PASS: Duplicate open event prevented")
 
     # Test 3: Close the existing event
-    insert_summary(conn, 10, 24)
+    insert_summary(conn, 10, 75.2)
 
     detected, changed = save_temperature_events(conn)
 

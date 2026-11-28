@@ -41,6 +41,11 @@ with psycopg.connect(**DB_CONFIG) as conn:
 # Detect events using the Python implementation
 detected_events = detect_temperature_events(summaries)
 
+# Verify that no temperature events are detected in the historical dataset
+assert len(detected_events) == 0, (
+    "Unexpected temperature events detected in historical data"
+)
+
 closed_events = sum(
     event[3] is not None
     for event in detected_events
@@ -56,7 +61,7 @@ print(f"Temperature events detected: {len(detected_events)}")
 print(f"Closed events: {closed_events}")
 print(f"Open events: {open_events}")
 
-# Compare Python results with the existing SQL results
+# Compare Python results with the stored database results
 assert len(detected_events) == len(stored_events), (
     "The number of detected events does not match"
 )
@@ -66,4 +71,4 @@ assert set(detected_events) == set(stored_events), (
 )
 
 print("Temperature event verification passed.")
-print("Python and SQL results match exactly.")
+print("Python and database results match exactly.")

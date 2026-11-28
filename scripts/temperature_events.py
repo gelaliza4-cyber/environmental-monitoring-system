@@ -1,7 +1,8 @@
 from datetime import timedelta
 
 
-TEMPERATURE_THRESHOLD = 25.0
+# 25°C expressed in Fahrenheit
+TEMPERATURE_THRESHOLD = 77.0
 MIN_TEMPERATURE_READINGS = 10
 WINDOW_DURATION = timedelta(minutes=5)
 
@@ -153,4 +154,3 @@ def save_temperature_events(conn):
             changed_count += cur.rowcount
 
     return len(events), changed_count
-

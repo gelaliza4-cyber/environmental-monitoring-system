@@ -30,7 +30,7 @@ def expected_event(start_minutes, end_minutes=None):
 
     return (
         DEVICE,
-        25.0,
+        77.0,
         BASE_TIME + timedelta(minutes=start_minutes),
         end_time
     )
@@ -52,14 +52,14 @@ def run_test(name, summaries, expected):
 # Test 1: Normal temperatures
 run_test(
     "Normal temperatures",
-    [window(0, 24), window(5, 25)],
+    [window(0, 75.2), window(5, 77.0)],
     []
 )
 
 # Test 2: Single elevated window
 run_test(
     "Single elevated window",
-    [window(0, 26), window(5, 24)],
+    [window(0, 78.8), window(5, 75.2)],
     []
 )
 
@@ -67,10 +67,10 @@ run_test(
 run_test(
     "Event creation and closure",
     [
-        window(0, 26),
-        window(5, 27),
-        window(10, 28),
-        window(15, 24)
+        window(0, 78.8),
+        window(5, 80.6),
+        window(10, 82.4),
+        window(15, 75.2)
     ],
     [expected_event(0, 15)]
 )
@@ -78,7 +78,7 @@ run_test(
 # Test 4: Event remains open
 run_test(
     "Open event",
-    [window(0, 26), window(5, 27)],
+    [window(0, 78.8), window(5, 80.6)],
     [expected_event(0)]
 )
 
@@ -86,9 +86,9 @@ run_test(
 run_test(
     "Insufficient temperature readings",
     [
-        window(0, 26),
-        window(5, 27, 3),
-        window(10, 28)
+        window(0, 78.8),
+        window(5, 80.6, 3),
+        window(10, 82.4)
     ],
     []
 )
@@ -96,7 +96,7 @@ run_test(
 # Test 6: Missing monitoring window
 run_test(
     "Non-consecutive elevated windows",
-    [window(0, 26), window(10, 27)],
+    [window(0, 78.8), window(10, 80.6)],
     []
 )
 
@@ -104,10 +104,10 @@ run_test(
 run_test(
     "Unknown window during active event",
     [
-        window(0, 26),
-        window(5, 27),
-        window(10, 24, 3),
-        window(15, 24)
+        window(0, 78.8),
+        window(5, 80.6),
+        window(10, 75.2, 3),
+        window(15, 75.2)
     ],
     [expected_event(0, 15)]
 )
@@ -116,12 +116,12 @@ run_test(
 run_test(
     "Multiple separate events",
     [
-        window(0, 26),
-        window(5, 27),
-        window(10, 24),
-        window(15, 26),
-        window(20, 27),
-        window(25, 24)
+        window(0, 78.8),
+        window(5, 80.6),
+        window(10, 75.2),
+        window(15, 78.8),
+        window(20, 80.6),
+        window(25, 75.2)
     ],
     [
         expected_event(0, 10),
